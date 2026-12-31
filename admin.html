@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#154734">
+  <link rel="icon" type="image/png" href="image/favicon.png">
+  <title>Dashboard Admin | Desa Simbar Waringin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link href="assets/style.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="adminLoginScreen" class="min-vh-100 d-flex align-items-center justify-content-center p-3" style="background: linear-gradient(135deg, #0c2b1f 0%, #154734 60%, #257354 100%);">
+    <div class="card border-0 shadow-lg rounded-4" style="max-width: 440px; width: 100%;">
+      <div class="card-body p-4 p-md-5">
+        <div class="text-center mb-4">
+          <span class="brand-mark brand-logo mx-auto mb-3" style="height:72px;"><img src="image/Lambang_Kabupaten_Lampung_Tengah.png" alt="Logo Desa Simbar Waringin"></span>
+          <h1 class="h4 fw-bold mb-1">Dashboard Admin Desa</h1>
+          <p class="small text-muted mb-0">Desa Simbar Waringin, Kec. Trimurjo, Lampung Tengah</p>
+        </div>
+
+        <form id="adminLoginForm">
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="loginUsername">Username</label>
+            <input type="text" class="form-control" id="loginUsername" required autocomplete="username" placeholder="Masukkan username">
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold" for="loginPassword">Kata Sandi</label>
+            <input type="password" class="form-control" id="loginPassword" required autocomplete="current-password" placeholder="Masukkan kata sandi">
+          </div>
+          <div id="loginError" class="alert alert-danger py-2 small d-none"></div>
+          <button type="submit" class="btn btn-village-primary w-100 rounded-pill py-2 fw-semibold">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Masuk Dashboard
+          </button>
+        </form>
+
+        <div class="alert alert-success-subtle border border-success-subtle small mt-4 mb-3">
+          <strong>Akun Demo Pengelola:</strong><br>
+          Username: <code>admin</code> • Sandi: <code>simbarwaringin2026</code><br>
+          <span class="text-muted">Atau Operator: <code>operator</code> / <code>operator2026</code></span>
+        </div>
+
+        <div class="text-center">
+          <a href="index.html" class="small text-decoration-none"><i class="bi bi-arrow-left me-1"></i> Kembali ke Website Utama</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Admin Shell -->
+  <div id="adminAppShell" class="admin-shell admin-shell-v2 d-none">
+    <aside class="admin-sidebar admin-sidebar-v2">
+      <div class="d-flex align-items-center gap-2 px-2 pb-3 mb-3 border-bottom border-secondary border-opacity-25">
+        <span class="brand-mark brand-logo" style="height:44px;"><img src="image/Lambang_Kabupaten_Lampung_Tengah.png" alt="Logo Desa Simbar Waringin"></span>
+        <div class="lh-sm">
+          <strong class="text-white d-block small">SIMBAR WARINGIN</strong>
+          <small class="text-white-50" style="font-size:0.72rem">Panel Administrator</small>
+        </div>
+      </div>
+
+      <nav class="flex-grow-1" id="adminSidebarNav">
+        <button type="button" class="admin-nav-btn active" data-panel="ringkasan"><i class="bi bi-speedometer2"></i> Ringkasan</button>
+        <button type="button" class="admin-nav-btn" data-panel="landing"><i class="bi bi-window-desktop"></i> Kelola Beranda (Landing)</button>
+        <button type="button" class="admin-nav-btn" data-panel="berita"><i class="bi bi-newspaper"></i> Berita & Agenda</button>
+        <button type="button" class="admin-nav-btn" data-panel="profil"><i class="bi bi-building"></i> Profil & Identitas Desa</button>
+        <button type="button" class="admin-nav-btn" data-panel="potensi"><i class="bi bi-flower2"></i> Potensi Desa</button>
+        <button type="button" class="admin-nav-btn" data-panel="peta"><i class="bi bi-map"></i> Peta Digital Lokasi</button>
+        <button type="button" class="admin-nav-btn" data-panel="umkm"><i class="bi bi-shop"></i> UMKM & Produk</button>
+        <button type="button" class="admin-nav-btn" data-panel="galeri"><i class="bi bi-images"></i> Galeri</button>
+        <button type="button" class="admin-nav-btn" data-panel="pelayanan"><i class="bi bi-file-earmark-check"></i> Pelayanan Publik</button>
+        <button type="button" class="admin-nav-btn" data-panel="aspirasi"><i class="bi bi-chat-left-dots"></i> Aspirasi & Pengaduan</button>
+        <button type="button" class="admin-nav-btn" data-panel="pengguna" id="navUsersBtn"><i class="bi bi-people-fill"></i> Pengguna & Hak Akses</button>
+      </nav>
+
+      <div class="pt-3 border-top border-secondary border-opacity-25 mt-3 d-grid gap-2">
+        <a href="index.html" target="_blank" class="btn btn-sm btn-outline-light rounded-pill"><i class="bi bi-box-arrow-up-right me-1"></i> Lihat Website</a>
+        <button type="button" id="adminLogoutBtn" class="btn btn-sm btn-danger rounded-pill"><i class="bi bi-box-arrow-left me-1"></i> Keluar</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar-glass d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+          <h1 class="h4 fw-bold mb-0" id="adminPanelTitle">Ringkasan Dashboard</h1>
+          <small class="text-muted" id="adminSubClock">Portal Desa Simbar Waringin • Kec. Trimurjo</small>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <div class="admin-search-pill d-none d-md-flex">
+            <i class="bi bi-search text-muted"></i>
+            <input type="search" id="adminQuickJump" placeholder="Cari menu (cth: beranda, umkm, peta)...">
+          </div>
+          <button type="button" class="btn btn-sm btn-light border rounded-pill position-relative px-3" id="adminNotifBtn" title="Laporan & Pengajuan Masuk">
+            <i class="bi bi-bell-fill text-success"></i>
+            <span class="badge bg-danger rounded-pill ms-1" id="adminNotifCount">0</span>
+          </button>
+          <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill" id="adminUserBadge"></span>
+        </div>
+      </header>
+
+      <div id="adminToastArea"></div>
+      <div id="adminPanelBody"></div>
+    </main>
+  </div>
+
+  <!-- Reusable Admin Modal -->
+  <div class="modal fade" id="adminModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title text-white fw-bold" id="adminModalTitle">Form Data</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <form id="adminModalForm">
+          <div class="modal-body p-4" id="adminModalBody"></div>
+          <div class="modal-footer border-0 bg-light">
+            <button type="button" class="btn btn-light rounded-pill px-3" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-village-primary rounded-pill px-4">Simpan Perubahan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" crossorigin="anonymous"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/admin.js"></script>
+</body>
+</html>

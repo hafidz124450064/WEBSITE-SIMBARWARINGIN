@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#154734">
+  <link rel="icon" type="image/png" href="image/favicon.png">
+  <meta name="description" content="Website Resmi Desa Simbar Waringin, Kecamatan Trimurjo, Kabupaten Lampung Tengah, Provinsi Lampung. Pusat informasi desa, pelayanan publik, potensi, dan UMKM lokal.">
+  <title>Desa Simbar Waringin | Portal Resmi Kecamatan Trimurjo, Lampung Tengah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link href="assets/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main id="konten">
+    <!-- Hero Section -->
+    <section class="hero-section" id="heroSection">
+      <div class="hero-bg" id="heroBg" style="opacity: 0.3;"></div>
+      <div class="hero-overlay"></div>
+      <div id="vantaNetBg" style="position:absolute;inset:0;z-index:1;pointer-events:none;"></div>
+      <div class="container hero-content">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <span class="eyebrow eyebrow-light" id="heroEyebrow"><span class="eyebrow-line"></span> PORTAL RESMI PEMERINTAH DESA</span>
+            <h1 id="heroTitle">Desa Simbar Waringin<br><em>Guyub, Mandiri, dan Melayani.</em></h1>
+            <p class="hero-lead" id="heroSubtitle">Pusat informasi resmi, publikasi kegiatan masyarakat, promosi potensi dan UMKM lokal, serta layanan administrasi terpadu Desa Simbar Waringin, Kecamatan Trimurjo, Kabupaten Lampung Tengah.</p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="pelayanan.html" class="btn btn-village btn-village-lime"><i class="bi bi-file-earmark-text"></i> Pelayanan Publik</a>
+              <a href="profil.html" class="btn btn-village btn-village-glass"><i class="bi bi-compass"></i> Profil Desa</a>
+              <a href="umkm.html" class="btn btn-village btn-village-glass"><i class="bi bi-shop"></i> Direktori UMKM</a>
+            </div>
+            <div class="hero-badges">
+              <span class="hero-badge"><i class="bi bi-geo-alt-fill"></i> Kec. Trimurjo</span>
+              <span class="hero-badge"><i class="bi bi-building"></i> Kab. Lampung Tengah</span>
+              <span class="hero-badge"><i class="bi bi-award"></i> Provinsi Lampung</span>
+            </div>
+          </div>
+          <div class="col-lg-4 d-none d-lg-flex justify-content-center">
+            <div class="text-center p-4 rounded-4" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.18); max-width: 260px;">
+              <img src="image/Lambang_Kabupaten_Lampung_Tengah.png" alt="Lambang Resmi Kabupaten Lampung Tengah - Desa Simbar Waringin" class="img-fluid mb-3" style="max-height: 150px; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.35));">
+              <div class="small fw-bold text-white">Pemerintah Desa Simbar Waringin</div>
+              <div class="small" style="color: var(--lime-400);">Kec. Trimurjo • Kab. Lampung Tengah</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sambutan Kepala Desa & Statistik Singkat -->
+    <section class="section-pad section-white">
+      <div class="container">
+        <div class="row g-5 align-items-center mb-5" id="secSambutan">
+          <div class="col-lg-5">
+            <div class="kades-photo-wrap">
+              <img id="kadesFoto" src="" alt="Foto Kepala Desa Simbar Waringin" loading="lazy">
+              <div class="kades-badge">
+                <strong id="kadesNama">[Nama Kepala Desa]</strong>
+                <small id="kadesJabatan">Kepala Desa Simbar Waringin</small>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <span class="eyebrow"><span class="eyebrow-line"></span> SAMBUTAN KEPALA DESA</span>
+            <h2 class="fw-bold mb-3">Membangun Desa Simbar Waringin yang Terbuka dan Berdaya</h2>
+            <blockquote class="quote-box" id="kadesKutipan"></blockquote>
+            <p id="kadesIsi" class="mb-4"></p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="profil.html" class="btn btn-village btn-village-primary">Selengkapnya Tentang Desa <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-3 border-top" id="secStats">
+          <div class="section-header mb-4">
+            <div>
+              <span class="eyebrow"><span class="eyebrow-line"></span> STATISTIK SINGKAT DESA</span>
+              <h2>Data Wilayah & Kependudukan</h2>
+            </div>
+            <a href="statistik.html" class="btn btn-village btn-village-outline btn-sm"><i class="bi bi-pie-chart-fill me-1"></i> Grafik & Visualisasi Data <i class="bi bi-arrow-right"></i></a>
+          </div>
+          <div class="row g-4" id="homeStatsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Informasi Layanan Publik -->
+    <section class="section-pad section-soft" id="secLayanan">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-line"></span> PELAYANAN PUBLIK</span>
+            <h2 id="titleLayanan">Layanan Administrasi Warga</h2>
+            <p>Informasi persyaratan surat, alur pengajuan, unduhan formulir, dan pengajuan surat secara online.</p>
+          </div>
+          <a href="pelayanan.html" class="btn btn-village btn-village-primary">Lihat Semua Layanan <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-4" id="homeLayananGrid"></div>
+      </div>
+    </section>
+
+    <!-- Ringkasan Potensi Desa -->
+    <section class="section-pad section-dark" id="secPotensi">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> POTENSI DESA</span>
+            <h2 id="titlePotensi">Sumber Daya & Potensi Unggulan</h2>
+            <p class="text-white-50">Pertanian &amp; irigasi, peternakan, ekonomi kreatif &amp; perdagangan lokal, serta agrowisata edukasi.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="peta-digital.html" class="btn btn-village btn-village-glass"><i class="bi bi-map-fill"></i> Peta Digital</a>
+            <a href="potensi.html" class="btn btn-village btn-village-lime">Jelajahi Potensi <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="row g-4" id="homePotensiGrid"></div>
+      </div>
+    </section>
+
+    <!-- UMKM Unggulan -->
+    <section class="section-pad section-white" id="secUmkm">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-line"></span> UMKM & PRODUK LOKAL</span>
+            <h2 id="titleUmkm">Direktori Usaha Masyarakat</h2>
+            <p>Dukung perekonomian warga dengan mengenal produk kuliner, kerajinan, hasil bumi, dan jasa lokal.</p>
+          </div>
+          <a href="umkm.html" class="btn btn-village btn-village-primary">Lihat Katalog UMKM <i class="bi bi-arrow-right"></i></a>
+        </div>
+        <div class="row g-4" id="homeUmkmGrid"></div>
+      </div>
+    </section>
+
+    <!-- Berita Terbaru & Agenda Kegiatan -->
+    <section class="section-pad section-soft" id="secBerita">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-8">
+            <div class="section-header mb-4">
+              <div>
+                <span class="eyebrow"><span class="eyebrow-line"></span> KABAR TERBARU</span>
+                <h2 id="titleBerita">Berita & Pengumuman</h2>
+              </div>
+              <a href="berita.html" class="btn btn-village btn-village-outline btn-sm">Semua Berita <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="row g-4" id="homeBeritaGrid"></div>
+          </div>
+          <div class="col-lg-4">
+            <div class="section-header mb-4">
+              <div>
+                <span class="eyebrow"><span class="eyebrow-line"></span> JADWAL KEGIATAN</span>
+                <h2>Agenda Desa</h2>
+              </div>
+            </div>
+            <div class="d-flex flex-column gap-3" id="homeAgendaList"></div>
+            <a href="berita.html?tab=Agenda" class="btn btn-village btn-village-primary w-100 mt-3">Lihat Semua Agenda <i class="bi bi-calendar-event"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="assets/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.birds.min.js" crossorigin="anonymous"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.VANTA && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.VANTA.BIRDS({
+          el: '#vantaNetBg',
+          mouseControls: true,
+          touchControls: true,
+          gyroControls: false,
+          minHeight: 200.00,
+          minWidth: 200.00,
+          scale: 1.00,
+          scaleMobile: 1.00,
+          backgroundColor: 0x0c2b1f,
+          backgroundAlpha: 0.22,
+          color1: 0xc8ea68,
+          color2: 0x4ea87f,
+          colorMode: 'lerp',
+          birdSize: 1.25,
+          wingSpan: 22.00,
+          speedLimit: 3.50,
+          separation: 45.00,
+          alignment: 30.00,
+          cohesion: 30.00,
+          quantity: 3.00
+        });
+      }
+    });
+  </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var data = window.SiteStore.getData();
+      var esc = window.SiteStore.escapeHtml;
+      var fmtDate = window.SiteStore.formatDate;
+
+      // Hero & Sambutan & Landing Config
+      var lnd = data.landing || {};
+      if (lnd.heroEyebrow) document.getElementById('heroEyebrow').innerHTML = '<span class="eyebrow-line"></span> ' + esc(lnd.heroEyebrow);
+      if (lnd.layananTitle) document.getElementById('titleLayanan').textContent = lnd.layananTitle;
+      if (lnd.potensiTitle) document.getElementById('titlePotensi').textContent = lnd.potensiTitle;
+      if (lnd.umkmTitle) document.getElementById('titleUmkm').textContent = lnd.umkmTitle;
+      if (lnd.beritaTitle) document.getElementById('titleBerita').textContent = lnd.beritaTitle;
+
+      var toggleVis = function (id, show) {
+        var el = document.getElementById(id);
+        if (el && show === false) el.classList.add('d-none');
+      };
+      toggleVis('secSambutan', lnd.showSambutan);
+      toggleVis('secStats', lnd.showStats);
+      toggleVis('secLayanan', lnd.showLayanan);
+      toggleVis('secPotensi', lnd.showPotensi);
+      toggleVis('secUmkm', lnd.showUmkm);
+      toggleVis('secBerita', lnd.showBerita);
+
+      document.getElementById('heroBg').style.backgroundImage = 'url("' + esc(data.site.heroImage) + '")';
+      document.getElementById('heroTitle').innerHTML = esc(data.site.namaDesa) + '<br><em>' + esc(data.site.tagline) + '</em>';
+      document.getElementById('heroSubtitle').textContent = data.site.heroSubtitle;
+
+      document.getElementById('kadesFoto').src = data.sambutan.foto;
+      document.getElementById('kadesNama').textContent = data.sambutan.namaKades;
+      document.getElementById('kadesJabatan').textContent = data.sambutan.jabatan;
+      document.getElementById('kadesKutipan').textContent = '"' + data.sambutan.kutipan + '"';
+      document.getElementById('kadesIsi').textContent = data.sambutan.isi;
+
+      // Statistik + Animated Counter
+      document.getElementById('homeStatsGrid').innerHTML = data.statistik.map(function (st) {
+        return '<div class="col-sm-6 col-lg-3">' +
+          '<div class="stat-card">' +
+            '<span class="stat-icon"><i class="bi ' + esc(st.icon || 'bi-bar-chart') + '"></i></span>' +
+            '<div>' +
+              '<small>' + esc(st.label) + '</small>' +
+              '<strong class="stat-counter" data-raw="' + esc(st.nilai) + '">' + esc(st.nilai) + '</strong>' +
+              '<span>' + esc(st.keterangan) + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        var counterObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+            counterObs.unobserve(el);
+            var raw = el.getAttribute('data-raw') || '';
+            var match = raw.match(/^(.*?)(\d+(?:[.,]\d+)?)(.*)$/);
+            if (!match) return;
+            var prefix = match[1], numStr = match[2], suffix = match[3];
+            var hasComma = numStr.indexOf(',') !== -1;
+            var hasDotThousand = /\.\d{3}/.test(numStr);
+            var target = hasDotThousand ? parseFloat(numStr.replace(/\./g, '')) : parseFloat(numStr.replace(',', '.'));
+            if (isNaN(target) || target <= 0) return;
+            var decimals = hasComma ? (numStr.split(',')[1] || '').length : 0;
+            var start = null, dur = 950;
+            function tick(ts) {
+              if (!start) start = ts;
+              var p = Math.min((ts - start) / dur, 1);
+              var eased = 1 - Math.pow(1 - p, 3);
+              var val = target * eased;
+              var formatted = decimals > 0
+                ? val.toFixed(decimals).replace('.', ',')
+                : Math.round(val).toLocaleString('id-ID');
+              el.textContent = prefix + formatted + suffix;
+              if (p < 1) requestAnimationFrame(tick);
+              else el.textContent = raw;
+            }
+            requestAnimationFrame(tick);
+          });
+        }, { threshold: 0.35 });
+        document.querySelectorAll('#homeStatsGrid .stat-counter').forEach(function (c) { counterObs.observe(c); });
+      }
+
+      // Layanan Publik (max 3)
+      document.getElementById('homeLayananGrid').innerHTML = data.layanan.slice(0, 3).map(function (lay) {
+        return '<div class="col-md-4">' +
+          '<article class="village-card card-body-pad d-flex flex-column">' +
+            '<span class="badge bg-success-subtle text-success align-self-start mb-2">' + esc(lay.kategori) + '</span>' +
+            '<h3 class="h5 fw-bold">' + esc(lay.nama) + '</h3>' +
+            '<p class="small text-muted flex-grow-1">' + esc(lay.deskripsi) + '</p>' +
+            '<div class="d-flex justify-content-between align-items-center pt-2 border-top small">' +
+              '<span class="text-muted"><i class="bi bi-clock me-1"></i>' + esc(lay.estimasi) + '</span>' +
+              '<a href="pelayanan.html" class="fw-semibold">Persyaratan <i class="bi bi-arrow-right"></i></a>' +
+            '</div>' +
+          '</article>' +
+        '</div>';
+      }).join('');
+
+      // Potensi (max 4)
+      document.getElementById('homePotensiGrid').innerHTML = data.potensi.slice(0, 4).map(function (pot) {
+        return '<div class="col-sm-6 col-lg-3">' +
+          '<article class="village-card bg-white text-dark">' +
+            '<div class="card-thumb">' +
+              '<img src="' + esc(pot.gambar) + '" alt="' + esc(pot.judul) + '" loading="lazy">' +
+              '<span class="pill-tag">' + esc(pot.kategori) + '</span>' +
+            '</div>' +
+            '<div class="card-body-pad">' +
+              '<h3 class="h6 fw-bold mb-2">' + esc(pot.judul) + '</h3>' +
+              '<p class="small text-muted mb-0">' + esc(pot.ringkasan) + '</p>' +
+            '</div>' +
+          '</article>' +
+        '</div>';
+      }).join('');
+
+      // UMKM Unggulan (max 3)
+      var umkmList = data.umkm.filter(function (u) { return u.unggulan; });
+      if (!umkmList.length) umkmList = data.umkm;
+      document.getElementById('homeUmkmGrid').innerHTML = umkmList.slice(0, 3).map(function (u) {
+        var waLink = 'https://wa.me/' + encodeURIComponent(u.whatsapp || '') + '?text=' + encodeURIComponent('Halo ' + u.pemilik + ', saya tertarik dengan produk ' + u.namaProduk + ' di UMKM Desa Simbar Waringin.');
+        return '<div class="col-md-4">' +
+          '<article class="village-card d-flex flex-column">' +
+            '<div class="card-thumb">' +
+              '<img src="' + esc(u.gambar) + '" alt="' + esc(u.namaProduk) + '" loading="lazy">' +
+              '<span class="pill-tag">' + esc(u.kategori) + '</span>' +
+            '</div>' +
+            '<div class="card-body-pad d-flex flex-column flex-grow-1">' +
+              '<h3 class="h5 fw-bold">' + esc(u.namaProduk) + '</h3>' +
+              '<p class="small text-muted flex-grow-1">' + esc(u.deskripsi) + '</p>' +
+              '<div class="small text-muted mb-3">' +
+                '<div><i class="bi bi-person me-1"></i>' + esc(u.pemilik) + '</div>' +
+                '<div><i class="bi bi-geo-alt me-1"></i>' + esc(u.lokasi) + '</div>' +
+              '</div>' +
+              '<a href="' + waLink + '" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success rounded-pill"><i class="bi bi-whatsapp me-1"></i> Hubungi Penjual</a>' +
+            '</div>' +
+          '</article>' +
+        '</div>';
+      }).join('');
+
+      // Berita & Pengumuman (max 2)
+      document.getElementById('homeBeritaGrid').innerHTML = data.berita.slice(0, 2).map(function (b) {
+        return '<div class="col-md-6">' +
+          '<article class="village-card d-flex flex-column">' +
+            '<div class="card-thumb">' +
+              '<img src="' + esc(b.gambar) + '" alt="' + esc(b.judul) + '" loading="lazy">' +
+              '<span class="pill-tag">' + esc(b.jenis) + '</span>' +
+            '</div>' +
+            '<div class="card-body-pad d-flex flex-column flex-grow-1">' +
+              '<small class="text-muted mb-1"><i class="bi bi-calendar3 me-1"></i>' + esc(fmtDate(b.tanggal)) + '</small>' +
+              '<h3 class="h5 fw-bold">' + esc(b.judul) + '</h3>' +
+              '<p class="small text-muted flex-grow-1">' + esc(b.ringkasan) + '</p>' +
+              '<a href="berita-detail.html?id=' + encodeURIComponent(b.id) + '" class="fw-semibold small">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>' +
+            '</div>' +
+          '</article>' +
+        '</div>';
+      }).join('');
+
+      // Agenda (max 3)
+      document.getElementById('homeAgendaList').innerHTML = data.agenda.slice(0, 3).map(function (ag) {
+        return '<div class="village-card card-body-pad">' +
+          '<div class="d-flex gap-3 align-items-start">' +
+            '<span class="stat-icon" style="width:42px;height:42px;font-size:1.1rem"><i class="bi bi-calendar-check"></i></span>' +
+            '<div>' +
+              '<small class="text-success fw-bold">' + esc(fmtDate(ag.tanggal)) + ' • ' + esc(ag.waktu) + '</small>' +
+              '<h3 class="h6 fw-bold mb-1">' + esc(ag.judul) + '</h3>' +
+              '<small class="text-muted"><i class="bi bi-geo-alt me-1"></i>' + esc(ag.lokasi) + '</small>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    });
+  </script>
+</body>
+</html>

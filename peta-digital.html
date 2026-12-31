@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#154734">
+  <link rel="icon" type="image/png" href="image/favicon.png">
+  <title>Peta Digital Potensi Desa | Desa Simbar Waringin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link href="assets/style.css" rel="stylesheet">
+  <style>
+    .gis-shell {
+      background: #f4f7f5;
+      border-top: 1px solid var(--border-color);
+    }
+    .gis-toolbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.75rem 0;
+    }
+    .gis-map-wrap {
+      position: relative;
+      height: 600px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      background: #e9efec;
+    }
+    #villageMap {
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .gis-legend {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 500;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0.7rem 0.9rem;
+      box-shadow: var(--shadow-md);
+      font-size: 0.78rem;
+      max-width: 240px;
+    }
+    .gis-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .custom-pin {
+      width: 32px;
+      height: 32px;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+    }
+    .custom-pin i {
+      transform: rotate(45deg);
+      color: #ffffff;
+      font-size: 0.85rem;
+    }
+    .gis-panel {
+      height: 600px;
+      display: flex;
+      flex-direction: column;
+    }
+    .gis-list {
+      overflow-y: auto;
+      flex: 1;
+    }
+    .gis-list-item {
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .gis-list-item:hover,
+    .gis-list-item.active {
+      background: var(--green-50);
+      border-color: var(--green-700) !important;
+    }
+    @media (max-width: 991.98px) {
+      .gis-map-wrap { height: 430px; }
+      .gis-panel { height: auto; max-height: 460px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main id="konten">
+    <section class="page-banner py-4">
+      <div class="container">
+        <div class="breadcrumb-custom">
+          <a href="index.html">Beranda</a> <span>/</span>
+          <a href="potensi.html">Potensi Desa</a> <span>/</span>
+          <span>Peta Digital</span>
+        </div>
+        <h1 class="h2 mb-1">Peta Digital Potensi Desa</h1>
+        <p class="small">Persebaran interaktif lokasi UMKM, sekolah, tempat ibadah, fasilitas kesehatan, pertanian, dan fasilitas umum di Simbarwaringin, Kec. Trimurjo, Lampung Tengah.</p>
+      </div>
+    </section>
+
+    <section class="gis-toolbar">
+      <div class="container">
+        <div class="row g-2 align-items-center">
+          <div class="col-lg-4">
+            <div class="input-group input-group-sm">
+              <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+              <input type="search" id="mapSearchInput" class="form-control" placeholder="Cari lokasi, fasilitas, atau UMKM...">
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="filter-pills" id="mapCategoryFilters">
+              <button type="button" class="filter-pill btn-sm py-1 px-3 active" data-cat="Semua">Semua</button>
+              <button type="button" class="filter-pill btn-sm py-1 px-3" data-cat="UMKM">UMKM</button>
+              <button type="button" class="filter-pill btn-sm py-1 px-3" data-cat="Sekolah">Sekolah</button>
+              <button type="button" class="filter-pill btn-sm py-1 px-3" data-cat="Tempat Ibadah">Tempat Ibadah</button>
+              <button type="button" class="filter-pill btn-sm py-1 px-3" data-cat="Fasilitas Kesehatan">Kesehatan</button>
+              <button type="button" class="filter-pill btn-sm py-1 px-3" data-cat="Pertanian">Pertanian</button>
+              <button type="button" class="filter-pill btn-sm py-1 px-3" data-cat="Fasilitas Umum">Fasilitas Umum</button>
+            </div>
+          </div>
+          <div class="col-lg-3 text-lg-end d-flex gap-2 justify-content-lg-end">
+            <button type="button" id="resetMapBtn" class="btn btn-sm btn-outline-success rounded-pill px-3"><i class="bi bi-crosshair me-1"></i> Pusatkan</button>
+            <a href="https://maps.app.goo.gl/sG4cm2N4AiKsiK326" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success rounded-pill px-3"><i class="bi bi-google me-1"></i> Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gis-shell py-4">
+      <div class="container">
+        <div class="placeholder-notice mb-3 py-2">
+          <i class="bi bi-info-circle-fill"></i>
+          <span><strong>Catatan:</strong> Titik koordinat saat ini adalah data contoh awal wilayah Simbarwaringin. Perangkat desa dapat menambah, menggeser koordinat, atau menghapus titik lokasi melalui <a href="admin.html" class="fw-bold text-decoration-underline">Dashboard Admin</a>.</span>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-8">
+            <div class="gis-map-wrap">
+              <div id="villageMap"></div>
+              <div class="gis-legend" id="mapLegend"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="village-card card-body-pad gis-panel">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h2 class="h6 fw-bold mb-0"><i class="bi bi-geo-alt-fill text-success me-1"></i> Ringkasan & Daftar Lokasi</h2>
+                <span class="badge bg-success-subtle text-success" id="mapCountBadge">0 Titik</span>
+              </div>
+              <div class="row g-2 mb-3" id="mapStatChips"></div>
+              <div class="gis-list d-flex flex-column gap-2 pe-1" id="mapLocationList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="assets/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var data = window.SiteStore.getData();
+      var esc = window.SiteStore.escapeHtml;
+      var points = data.petaLokasi || [];
+
+      var CAT_META = {
+        'UMKM': { color: '#16a34a', icon: 'bi-shop' },
+        'Sekolah': { color: '#2563eb', icon: 'bi-mortarboard-fill' },
+        'Tempat Ibadah': { color: '#0d9488', icon: 'bi-moon-stars-fill' },
+        'Fasilitas Kesehatan': { color: '#dc2626', icon: 'bi-hospital-fill' },
+        'Pertanian': { color: '#ca8a04', icon: 'bi-sunrise-fill' },
+        'Fasilitas Umum': { color: '#4f46e5', icon: 'bi-building-fill' }
+      };
+
+      var CENTER = [-5.1293534, 105.248737];
+      var map = L.map('villageMap').setView(CENTER, 14);
+
+      var googleRoadLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        attribution: '&copy; Google Maps'
+      }).addTo(map);
+
+      var googleSatLayer = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        attribution: '&copy; Google Satellite'
+      });
+
+      var cartoLayer = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        maxZoom: 19,
+        attribution: '&copy; CARTO'
+      });
+
+      L.control.layers({
+        'Google Maps': googleRoadLayer,
+        'Satelit Google': googleSatLayer,
+        'Peta Minimalis': cartoLayer
+      }, null, { position: 'topright' }).addTo(map);
+
+      var markersLayer = L.layerGroup().addTo(map);
+      var markerById = {};
+      var activeCat = 'Semua';
+      var searchQ = '';
+
+      // Legend
+      document.getElementById('mapLegend').innerHTML =
+        '<div class="fw-bold mb-1 text-dark">Legenda Lokasi</div>' +
+        Object.keys(CAT_META).map(function (k) {
+          return '<div class="d-flex align-items-center gap-2 mb-1">' +
+            '<span class="gis-dot" style="background:' + CAT_META[k].color + '"></span>' +
+            '<span>' + esc(k) + '</span>' +
+          '</div>';
+        }).join('');
+
+      function renderStatChips() {
+        var counts = {};
+        points.forEach(function (p) {
+          counts[p.kategori] = (counts[p.kategori] || 0) + 1;
+        });
+        document.getElementById('mapStatChips').innerHTML = Object.keys(CAT_META).map(function (k) {
+          return '<div class="col-6">' +
+            '<div class="p-2 rounded-3 border bg-light d-flex align-items-center justify-content-between small">' +
+              '<span class="text-truncate me-1"><span class="gis-dot me-1" style="background:' + CAT_META[k].color + '"></span>' + esc(k) + '</span>' +
+              '<strong>' + (counts[k] || 0) + '</strong>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      function render() {
+        markersLayer.clearLayers();
+        markerById = {};
+        var q = searchQ.trim().toLowerCase();
+
+        var filtered = points.filter(function (p) {
+          var matchCat = activeCat === 'Semua' || p.kategori === activeCat;
+          var hay = (p.nama + ' ' + p.kategori + ' ' + p.alamat + ' ' + p.deskripsi).toLowerCase();
+          return matchCat && (!q || hay.indexOf(q) !== -1);
+        });
+
+        document.getElementById('mapCountBadge').textContent = filtered.length + ' Titik';
+
+        filtered.forEach(function (p) {
+          var meta = CAT_META[p.kategori] || { color: '#154734', icon: 'bi-geo-alt-fill' };
+          var icon = L.divIcon({
+            className: '',
+            html: '<div class="custom-pin" style="background:' + meta.color + '"><i class="bi ' + meta.icon + '"></i></div>',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -28]
+          });
+          var m = L.marker([p.lat, p.lng], { icon: icon }).addTo(markersLayer);
+          m.bindPopup(
+            '<div style="min-width:200px">' +
+              '<span class="badge mb-1" style="background:' + meta.color + '">' + esc(p.kategori) + '</span>' +
+              '<div class="fw-bold mb-1">' + esc(p.nama) + '</div>' +
+              '<div class="small text-muted mb-1"><i class="bi bi-geo-alt me-1"></i>' + esc(p.alamat) + '</div>' +
+              '<div class="small">' + esc(p.deskripsi) + '</div>' +
+            '</div>'
+          );
+          markerById[p.id] = m;
+        });
+
+        document.getElementById('mapLocationList').innerHTML = filtered.map(function (p) {
+          var meta = CAT_META[p.kategori] || { color: '#154734', icon: 'bi-geo-alt-fill' };
+          return '<div class="p-2 border rounded-3 gis-list-item" data-point-id="' + esc(p.id) + '">' +
+            '<div class="d-flex align-items-start gap-2">' +
+              '<span class="gis-dot mt-1" style="background:' + meta.color + '"></span>' +
+              '<div class="min-w-0">' +
+                '<div class="fw-semibold small text-dark">' + esc(p.nama) + '</div>' +
+                '<div class="text-muted" style="font-size:0.75rem">' + esc(p.kategori) + ' • ' + esc(p.alamat) + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join('') || '<div class="text-center text-muted small py-4">Tidak ada lokasi yang cocok.</div>';
+      }
+
+      document.getElementById('mapLocationList').addEventListener('click', function (e) {
+        var card = e.target.closest('[data-point-id]');
+        if (!card) return;
+        var id = card.getAttribute('data-point-id');
+        var p = points.find(function (x) { return x.id === id; });
+        if (!p || !markerById[id]) return;
+        document.querySelectorAll('.gis-list-item').forEach(function (el) { el.classList.remove('active'); });
+        card.classList.add('active');
+        map.flyTo([p.lat, p.lng], 17, { duration: 0.6 });
+        markerById[id].openPopup();
+      });
+
+      document.getElementById('mapCategoryFilters').addEventListener('click', function (e) {
+        var btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        activeCat = btn.getAttribute('data-cat');
+        document.querySelectorAll('#mapCategoryFilters .filter-pill').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        render();
+      });
+
+      document.getElementById('mapSearchInput').addEventListener('input', function (e) {
+        searchQ = e.target.value;
+        render();
+      });
+
+      document.getElementById('resetMapBtn').addEventListener('click', function () {
+        map.flyTo(CENTER, 14, { duration: 0.6 });
+      });
+
+      renderStatChips();
+      render();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#154734">
+  <link rel="icon" type="image/png" href="image/favicon.png">
+  <title>Statistik & Visualisasi Data Desa | Desa Simbar Waringin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link href="assets/style.css" rel="stylesheet">
+  <style>
+    .chart-box {
+      position: relative;
+      height: 310px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main id="konten">
+    <section class="page-banner">
+      <div class="container">
+        <div class="breadcrumb-custom">
+          <a href="index.html">Beranda</a> <span>/</span>
+          <a href="profil.html">Profil Desa</a> <span>/</span>
+          <span>Statistik & Visualisasi Data</span>
+        </div>
+        <h1>Statistik & Visualisasi Data Desa</h1>
+        <p>Grafik dan diagram interaktif jumlah penduduk, kelompok usia, tingkat pendidikan, dan mata pencaharian masyarakat Desa Simbar Waringin.</p>
+      </div>
+    </section>
+
+    <section class="section-pad section-white">
+      <div class="container">
+        <div class="placeholder-notice mb-4">
+          <i class="bi bi-info-circle-fill fs-5"></i>
+          <span id="visCatatan"></span>
+        </div>
+
+        <!-- Ringkasan KPI -->
+        <div class="row g-4 mb-5" id="visSummaryCards"></div>
+
+        <!-- Filter Fokus Diagram -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <div class="filter-pills" id="chartFocusTabs">
+            <button type="button" class="filter-pill active" data-focus="all">Semua Grafik</button>
+            <button type="button" class="filter-pill" data-focus="gender">Jenis Kelamin</button>
+            <button type="button" class="filter-pill" data-focus="age">Kelompok Usia</button>
+            <button type="button" class="filter-pill" data-focus="edu">Pendidikan</button>
+            <button type="button" class="filter-pill" data-focus="job">Pekerjaan</button>
+          </div>
+          <a href="admin.html" class="btn btn-sm btn-outline-success rounded-pill px-3"><i class="bi bi-pencil-square me-1"></i> Perbarui Data di Admin</a>
+        </div>
+
+        <!-- Grid Grafik Interaktif -->
+        <div class="row g-4" id="chartsGrid">
+          <div class="col-lg-5 chart-panel" data-panel="gender">
+            <div class="village-card card-body-pad">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <span class="badge bg-success-subtle text-success mb-1">KOMPOSISI PENDUDUK</span>
+                  <h2 class="h5 fw-bold mb-0">Berdasarkan Jenis Kelamin</h2>
+                </div>
+                <i class="bi bi-pie-chart-fill fs-4 text-success"></i>
+              </div>
+              <div class="chart-box"><canvas id="chartGender"></canvas></div>
+            </div>
+          </div>
+
+          <div class="col-lg-7 chart-panel" data-panel="age">
+            <div class="village-card card-body-pad">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <span class="badge bg-success-subtle text-success mb-1">PIRAMIDA / RENTANG UMUR</span>
+                  <h2 class="h5 fw-bold mb-0">Berdasarkan Kelompok Usia</h2>
+                </div>
+                <i class="bi bi-bar-chart-fill fs-4 text-success"></i>
+              </div>
+              <div class="chart-box"><canvas id="chartAge"></canvas></div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 chart-panel" data-panel="edu">
+            <div class="village-card card-body-pad">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <span class="badge bg-success-subtle text-success mb-1">SUMBER DAYA MANUSIA</span>
+                  <h2 class="h5 fw-bold mb-0">Berdasarkan Tingkat Pendidikan</h2>
+                </div>
+                <i class="bi bi-mortarboard-fill fs-4 text-success"></i>
+              </div>
+              <div class="chart-box"><canvas id="chartEdu"></canvas></div>
+            </div>
+          </div>
+
+          <div class="col-lg-6 chart-panel" data-panel="job">
+            <div class="village-card card-body-pad">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                  <span class="badge bg-success-subtle text-success mb-1">EKONOMI WARGA</span>
+                  <h2 class="h5 fw-bold mb-0">Berdasarkan Mata Pencaharian / Pekerjaan</h2>
+                </div>
+                <i class="bi bi-briefcase-fill fs-4 text-success"></i>
+              </div>
+              <div class="chart-box"><canvas id="chartJob"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Rincian -->
+        <div class="village-card p-0 overflow-hidden mt-5">
+          <div class="p-3 bg-light border-bottom d-flex justify-content-between align-items-center">
+            <h2 class="h6 fw-bold mb-0"><i class="bi bi-table text-success me-2"></i>Tabel Rincian Data Statistik Desa</h2>
+            <span class="small text-muted">Arahkan kursor pada grafik di atas untuk melihat detail angka</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th class="ps-4">Kategori</th>
+                  <th>Kelompok Data</th>
+                  <th>Jumlah (Jiwa)</th>
+                  <th class="pe-4">Persentase</th>
+                </tr>
+              </thead>
+              <tbody id="visTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="assets/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var data = window.SiteStore.getData();
+      var esc = window.SiteStore.escapeHtml;
+      var vis = data.profil.visualisasi;
+
+      document.getElementById('visCatatan').innerHTML = '<strong>Catatan Data:</strong> ' + esc(vis.catatan);
+
+      var totalPenduduk = (vis.jenisKelamin || []).reduce(function (sum, x) { return sum + Number(x.nilai || 0); }, 0);
+      var usiaProduktif = (vis.kelompokUsia || []).filter(function (x) {
+        return x.label.indexOf('15–24') !== -1 || x.label.indexOf('25–44') !== -1 || x.label.indexOf('45–64') !== -1;
+      }).reduce(function (s, x) { return s + Number(x.nilai || 0); }, 0);
+
+      var petaniCount = ((vis.pekerjaan || []).find(function (x) { return x.label.indexOf('Petani') !== -1; }) || { nilai: 0 }).nilai;
+      var umkmCount = ((vis.pekerjaan || []).find(function (x) { return x.label.indexOf('UMKM') !== -1; }) || { nilai: 0 }).nilai;
+
+      var kpi = [
+        { label: 'Total Penduduk (Visualisasi)', val: totalPenduduk.toLocaleString('id-ID') + ' Jiwa', sub: 'Laki-laki & Perempuan', icon: 'bi-people-fill' },
+        { label: 'Usia Produktif (15–64 Th)', val: usiaProduktif.toLocaleString('id-ID') + ' Jiwa', sub: (totalPenduduk ? Math.round(usiaProduktif / totalPenduduk * 100) : 0) + '% dari total penduduk', icon: 'bi-person-workspace' },
+        { label: 'Sektor Pertanian / Kebun', val: Number(petaniCount).toLocaleString('id-ID') + ' Jiwa', sub: 'Mayoritas mata pencaharian', icon: 'bi-sunrise-fill' },
+        { label: 'Pelaku Usaha / UMKM', val: Number(umkmCount).toLocaleString('id-ID') + ' Jiwa', sub: 'Perdagangan & jasa warga', icon: 'bi-shop' }
+      ];
+
+      document.getElementById('visSummaryCards').innerHTML = kpi.map(function (c) {
+        return '<div class="col-sm-6 col-lg-3"><div class="stat-card">' +
+          '<span class="stat-icon"><i class="bi ' + c.icon + '"></i></span>' +
+          '<div><small>' + esc(c.label) + '</small><strong>' + esc(c.val) + '</strong><span>' + esc(c.sub) + '</span></div>' +
+        '</div></div>';
+      }).join('');
+
+      var PALETTE = ['#154734', '#257354', '#4ea87f', '#b3dc47', '#0d9488', '#ca8a04'];
+
+      // 1. Gender Doughnut
+      new Chart(document.getElementById('chartGender'), {
+        type: 'doughnut',
+        data: {
+          labels: vis.jenisKelamin.map(function (x) { return x.label; }),
+          datasets: [{
+            data: vis.jenisKelamin.map(function (x) { return x.nilai; }),
+            backgroundColor: ['#154734', '#4ea87f'],
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+
+      // 2. Age Bar Chart
+      new Chart(document.getElementById('chartAge'), {
+        type: 'bar',
+        data: {
+          labels: vis.kelompokUsia.map(function (x) { return x.label; }),
+          datasets: [{
+            label: 'Jumlah Penduduk (Jiwa)',
+            data: vis.kelompokUsia.map(function (x) { return x.nilai; }),
+            backgroundColor: '#257354',
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+
+      // 3. Education Horizontal Bar
+      new Chart(document.getElementById('chartEdu'), {
+        type: 'bar',
+        data: {
+          labels: vis.pendidikan.map(function (x) { return x.label; }),
+          datasets: [{
+            label: 'Jumlah (Jiwa)',
+            data: vis.pendidikan.map(function (x) { return x.nilai; }),
+            backgroundColor: ['#0c2b1f', '#154734', '#257354', '#4ea87f', '#b3dc47'],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { beginAtZero: true } }
+        }
+      });
+
+      // 4. Occupation Doughnut / Polar
+      new Chart(document.getElementById('chartJob'), {
+        type: 'doughnut',
+        data: {
+          labels: vis.pekerjaan.map(function (x) { return x.label; }),
+          datasets: [{
+            data: vis.pekerjaan.map(function (x) { return x.nilai; }),
+            backgroundColor: PALETTE,
+            borderWidth: 2,
+            borderColor: '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } } }
+        }
+      });
+
+      // Table rows
+      var groups = [
+        { name: 'Jenis Kelamin', rows: vis.jenisKelamin },
+        { name: 'Kelompok Usia', rows: vis.kelompokUsia },
+        { name: 'Tingkat Pendidikan', rows: vis.pendidikan },
+        { name: 'Pekerjaan', rows: vis.pekerjaan }
+      ];
+
+      var tbodyHtml = '';
+      groups.forEach(function (g) {
+        var gTotal = g.rows.reduce(function (s, r) { return s + Number(r.nilai || 0); }, 0);
+        g.rows.forEach(function (r) {
+          var pct = gTotal ? ((Number(r.nilai || 0) / gTotal) * 100).toFixed(1) : '0.0';
+          tbodyHtml += '<tr>' +
+            '<td class="ps-4"><span class="badge bg-success-subtle text-success">' + esc(g.name) + '</span></td>' +
+            '<td class="fw-semibold">' + esc(r.label) + '</td>' +
+            '<td>' + Number(r.nilai || 0).toLocaleString('id-ID') + '</td>' +
+            '<td class="pe-4">' + pct + '%</td>' +
+          '</tr>';
+        });
+      });
+      document.getElementById('visTableBody').innerHTML = tbodyHtml;
+
+      // Focus tabs
+      document.getElementById('chartFocusTabs').addEventListener('click', function (e) {
+        var btn = e.target.closest('.filter-pill');
+        if (!btn) return;
+        var focus = btn.getAttribute('data-focus');
+        document.querySelectorAll('#chartFocusTabs .filter-pill').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+        document.querySelectorAll('.chart-panel').forEach(function (panel) {
+          if (focus === 'all') {
+            panel.classList.remove('d-none');
+          } else {
+            panel.classList.toggle('d-none', panel.getAttribute('data-panel') !== focus);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

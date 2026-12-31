@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#154734">
+  <link rel="icon" type="image/png" href="image/favicon.png">
+  <title>Detail Berita | Desa Simbar Waringin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="assets/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link href="assets/style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main id="konten">
+    <section class="page-banner py-4">
+      <div class="container">
+        <div class="breadcrumb-custom mb-1">
+          <a href="index.html">Beranda</a> <span>/</span>
+          <a href="berita.html">Berita</a> <span>/</span>
+          <span>Detail Artikel</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad section-white">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-8">
+            <article id="articleContainer"></article>
+          </div>
+          <aside class="col-lg-4">
+            <div class="village-card card-body-pad bg-light border-0">
+              <h2 class="h5 fw-bold mb-3">Berita & Pengumuman Lainnya</h2>
+              <div id="relatedNews" class="d-flex flex-column gap-3"></div>
+              <a href="berita.html" class="btn btn-village-primary btn-sm rounded-pill w-100 mt-4">Lihat Semua Berita</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="assets/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" crossorigin="anonymous"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var data = window.SiteStore.getData();
+      var esc = window.SiteStore.escapeHtml;
+      var fmtDate = window.SiteStore.formatDate;
+      var params = new URLSearchParams(window.location.search);
+      var id = params.get('id');
+
+      var item = data.berita.find(function (b) { return b.id === id; }) || data.berita[0];
+      var container = document.getElementById('articleContainer');
+
+      if (!item) {
+        container.innerHTML = '<div class="alert alert-warning">Artikel tidak ditemukan. <a href="berita.html">Kembali ke daftar berita</a>.</div>';
+        return;
+      }
+
+      document.title = item.judul + ' | Desa Simbar Waringin';
+      container.innerHTML =
+        '<span class="badge bg-success-subtle text-success mb-2">' + esc(item.jenis) + '</span>' +
+        '<h1 class="fw-bold mb-3">' + esc(item.judul) + '</h1>' +
+        '<div class="d-flex flex-wrap gap-3 text-muted small mb-4 pb-3 border-bottom">' +
+          '<span><i class="bi bi-calendar3 me-1"></i>Dipublikasikan: ' + esc(fmtDate(item.tanggal)) + '</span>' +
+          '<span><i class="bi bi-person me-1"></i>Oleh: ' + esc(item.penulis || 'Admin Desa') + '</span>' +
+        '</div>' +
+        '<img src="' + esc(item.gambar) + '" alt="' + esc(item.judul) + '" class="w-100 rounded-4 mb-4 object-fit-cover" style="max-height:420px;">' +
+        '<div class="fs-6 lh-lg" style="white-space: pre-line;">' + esc(item.isi) + '</div>' +
+        '<div class="mt-4 pt-4 border-top">' +
+          '<a href="berita.html" class="btn btn-village-outline rounded-pill"><i class="bi bi-arrow-left me-1"></i> Kembali ke Berita Desa</a>' +
+        '</div>';
+
+      var others = data.berita.filter(function (b) { return b.id !== item.id; }).slice(0, 4);
+      document.getElementById('relatedNews').innerHTML = others.map(function (b) {
+        return '<a href="berita-detail.html?id=' + encodeURIComponent(b.id) + '" class="d-block p-2 bg-white rounded-3 border text-decoration-none">' +
+          '<small class="text-success fw-bold d-block">' + esc(b.jenis) + ' • ' + esc(fmtDate(b.tanggal)) + '</small>' +
+          '<span class="fw-semibold text-dark small">' + esc(b.judul) + '</span>' +
+        '</a>';
+      }).join('') || '<p class="small text-muted mb-0">Tidak ada berita lainnya.</p>';
+    });
+  </script>
+</body>
+</html>
